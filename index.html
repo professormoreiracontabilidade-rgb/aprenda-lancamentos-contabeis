@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Missão 1 - Lançamentos Contábeis</title>
+<style>
+:root{
+  --azul:#061a3a; --azul2:#0b2f66; --verde:#16a34a; --vermelho:#dc2626; --claro:#f4f8ff;
+  --borda:#bfd2f3; --amarelo:#fff7cc;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#eaf2ff,#fff);color:#061a3a;}
+.app{max-width:430px;margin:0 auto;min-height:100vh;padding:16px 14px 90px;position:relative;background:#fff;}
+.card{background:#fff;border:2px solid var(--borda);border-radius:22px;padding:18px;box-shadow:0 8px 25px rgba(0,0,0,.08);}
+h1{font-size:26px;line-height:1.15;margin:8px 0 12px;text-align:center;color:var(--azul)}
+h2{font-size:23px;line-height:1.25;margin:10px 0 14px;color:var(--azul)}
+p{font-size:18px;line-height:1.42}.small{font-size:14px;color:#47617f;text-align:center}.badge{display:inline-block;background:#e8f1ff;border:1px solid var(--borda);padding:8px 12px;border-radius:999px;font-weight:bold;margin:4px 2px}.input{width:100%;font-size:20px;padding:14px;border:2px solid var(--borda);border-radius:14px;margin:10px 0 14px}.btn{width:100%;border:0;border-radius:16px;padding:15px 16px;margin:8px 0;font-size:18px;font-weight:800;cursor:pointer;background:var(--azul2);color:#fff;box-shadow:0 5px 0 #061a3a}.btn:active{transform:translateY(2px);box-shadow:0 3px 0 #061a3a}.btn.secondary{background:#e8f1ff;color:var(--azul);box-shadow:none;border:2px solid var(--borda)}.btn.green{background:var(--verde);box-shadow:0 5px 0 #0f7a35}.btn.red{background:var(--vermelho);box-shadow:0 5px 0 #991b1b}.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.pill{background:#e8f1ff;border:1px solid var(--borda);border-radius:999px;padding:8px 10px;font-size:14px;font-weight:bold}.progress{height:12px;background:#e5eefc;border-radius:999px;overflow:hidden;margin:10px 0 14px}.bar{height:100%;width:0%;background:linear-gradient(90deg,#16a34a,#22c55e);transition:.3s}.question{font-size:23px;font-weight:900;line-height:1.3;margin:18px 0}.option{width:100%;text-align:left;background:#f8fbff;border:2px solid var(--borda);border-radius:14px;margin:10px 0;padding:14px 12px;font-size:18px;font-weight:800;color:#061a3a;cursor:pointer}.option.correct{background:#dcfce7;border-color:#16a34a;color:#052e16}.option.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}.option.disabled{pointer-events:none}.explain{background:var(--amarelo);border:2px solid #f3d256;border-radius:18px;padding:15px;margin-top:12px}.journal{background:#f1f5ff;border:2px dashed #9bb7e5;border-radius:15px;padding:12px;font-size:18px;font-weight:bold;line-height:1.45}.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;border-top:1px solid var(--borda);padding:8px 12px;display:flex;gap:8px}.nav button{font-size:15px;padding:12px 8px;margin:0}.hidden{display:none!important}.resultBox{text-align:center}.score{font-size:44px;font-weight:900;color:var(--verde);margin:10px 0}.footer{font-size:12px;text-align:center;color:#506080;margin-top:20px}.choiceWant{background:#f8fbff;border:2px solid var(--borda);border-radius:14px;padding:12px;margin:8px 0;font-size:17px;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="app">
+  <section id="start" class="card">
+    <h1>🏆 MISSÃO 1<br>Lançamentos Contábeis</h1>
+    <p style="text-align:center"><span class="badge">📚 Nível Iniciante</span><span class="badge">✅ 50 questões</span><span class="badge">🎯 Débito e Crédito</span></p>
+    <p><b>Objetivo:</b> aprender, na prática, qual conta é debitada e qual conta é creditada.</p>
+    <div class="journal">🏆 Contabilidade se aprende resolvendo questões.<br>Digite seu nome para começar o desafio.</div>
+    <input id="studentName" class="input" placeholder="Nome do aluno" />
+    <button class="btn green" onclick="startQuiz()">🚀 Iniciar Desafio e avisar o professor</button>
+    <button class="btn secondary" onclick="continueQuiz()">📖 Continuar de onde parei</button>
+    <button class="btn secondary" onclick="sendProgress()">📊 Enviar progresso ao professor</button>
+    <p class="small">Curso de Contabilidade Professor Moreira • WhatsApp (61) 98532-3574</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar"><span class="pill" id="qCounter">Questão 1/50</span><span class="pill" id="scoreMini">✅ 0 ❌ 0</span></div>
+    <div class="progress"><div id="bar" class="bar"></div></div>
+    <div class="card">
+      <h2 id="studentLine">Vamos lá!</h2>
+      <div id="questionText" class="question"></div>
+      <div id="options"></div>
+    </div>
+  </section>
+
+  <section id="explanation" class="hidden card">
+    <h2 id="expTitle">📚 Explicação</h2>
+    <div id="expBody"></div>
+    <button class="btn green" onclick="nextQuestion()">➡ Próxima</button>
+  </section>
+
+  <section id="final" class="hidden card resultBox">
+    <h1 id="finalTitle">🏆 Parabéns!</h1>
+    <p>Você concluiu a Missão 1 – Lançamentos Contábeis.</p>
+    <div class="score" id="percent">0%</div>
+    <p id="finalStats"></p>
+    <button class="btn green" onclick="sendFinal()">📤 Enviar resultado ao professor</button>
+    <button class="btn secondary" onclick="restartQuiz()">🔄 Refazer quiz</button>
+    <h2>Quer outro quiz desse assunto?</h2>
+    <div class="choiceWant">🔘 Contas Contábeis</div>
+    <div class="choiceWant">🔘 Natureza das Contas</div>
+    <div class="choiceWant">🔘 Débito e Crédito</div>
+    <div class="choiceWant">🔘 Fatos Contábeis</div>
+    <button class="btn" onclick="askNextQuiz()">📱 Solicitar próximo quiz ao Professor</button>
+  </section>
+</div>
+
+<div id="nav" class="nav hidden">
+  <button class="btn secondary" onclick="goHome()">🏠 Início</button>
+  <button class="btn secondary" onclick="prevQuestion()">⬅ Voltar</button>
+  <button class="btn secondary" onclick="restartQuiz()">🔄 Reiniciar</button>
+</div>
+
+<script>
+const phone="5561985323574";
+const questions=[
+{q:'Compra de mercadorias a prazo gera:',a:0,o:['D – Estoques / C – Fornecedores','D – Fornecedores / C – Estoques','D – Receita / C – Caixa','D – Caixa / C – Capital'],e:'A empresa recebeu mercadorias, então o Estoque aumenta. Como ficou devendo, nasce uma obrigação com Fornecedores. Lançamento: D – Estoques / C – Fornecedores.'},
+{q:'Compra de mercadorias à vista gera:',a:0,o:['D – Estoques / C – Caixa','D – Caixa / C – Estoques','D – Receita / C – Caixa','D – Fornecedores / C – Caixa'],e:'Entraram mercadorias no estoque e saiu dinheiro do caixa. Lançamento: D – Estoques / C – Caixa.'},
+{q:'Venda de mercadorias à vista gera:',a:0,o:['D – Caixa / C – Receita de Vendas','D – Receita de Vendas / C – Caixa','D – Clientes / C – Receita de Vendas','D – Estoques / C – Caixa'],e:'A empresa recebeu dinheiro e reconheceu receita. Lançamento: D – Caixa / C – Receita de Vendas.'},
+{q:'Venda de mercadorias a prazo gera:',a:1,o:['D – Caixa / C – Receita de Vendas','D – Clientes / C – Receita de Vendas','D – Receita / C – Clientes','D – Fornecedores / C – Receita'],e:'A empresa vendeu, mas ainda não recebeu. Surge um direito contra clientes. Lançamento: D – Clientes / C – Receita de Vendas.'},
+{q:'Recebimento de cliente que comprou a prazo gera:',a:0,o:['D – Caixa / C – Clientes','D – Clientes / C – Caixa','D – Receita / C – Caixa','D – Caixa / C – Fornecedores'],e:'Entrou dinheiro no caixa e diminuiu o direito contra clientes. Lançamento: D – Caixa / C – Clientes.'},
+{q:'Pagamento de fornecedor sem juros gera:',a:1,o:['D – Caixa / C – Fornecedores','D – Fornecedores / C – Caixa','D – Despesa / C – Caixa','D – Caixa / C – Receita'],e:'A dívida com fornecedor diminui e sai dinheiro do caixa. Lançamento: D – Fornecedores / C – Caixa.'},
+{q:'Integralização de capital em dinheiro gera:',a:0,o:['D – Caixa / C – Capital Social','D – Capital Social / C – Caixa','D – Receita / C – Caixa','D – Caixa / C – Fornecedores'],e:'Os sócios colocaram dinheiro na empresa. O caixa aumenta e o capital social também. Lançamento: D – Caixa / C – Capital Social.'},
+{q:'Pagamento de aluguel do mês gera:',a:2,o:['D – Caixa / C – Aluguel','D – Fornecedores / C – Caixa','D – Despesa de Aluguel / C – Caixa','D – Aluguel a Pagar / C – Receita'],e:'Aluguel consumido é despesa. Como houve pagamento, saiu caixa. Lançamento: D – Despesa de Aluguel / C – Caixa.'},
+{q:'Pagamento de salários do mês gera:',a:0,o:['D – Despesa de Salários / C – Caixa','D – Caixa / C – Salários','D – Salários a Pagar / C – Receita','D – Clientes / C – Caixa'],e:'Salário do período é despesa. Se foi pago, o caixa diminui. Lançamento: D – Despesa de Salários / C – Caixa.'},
+{q:'Conta de energia elétrica paga no mês gera:',a:1,o:['D – Caixa / C – Energia','D – Despesa de Energia / C – Caixa','D – Energia a Pagar / C – Receita','D – Fornecedores / C – Energia'],e:'Energia consumida é despesa. Como foi paga, sai caixa. Lançamento: D – Despesa de Energia / C – Caixa.'},
+{q:'Compra de computador à vista para uso da empresa gera:',a:0,o:['D – Equipamentos / C – Caixa','D – Caixa / C – Equipamentos','D – Despesa / C – Caixa','D – Receita / C – Equipamentos'],e:'Computador para uso é ativo imobilizado. Pagamento à vista reduz caixa. Lançamento: D – Equipamentos / C – Caixa.'},
+{q:'Compra de veículo a prazo para uso da empresa gera:',a:2,o:['D – Caixa / C – Veículos','D – Despesa de Veículos / C – Caixa','D – Veículos / C – Financiamentos a Pagar','D – Receita / C – Veículos'],e:'O veículo aumenta o ativo. Como foi a prazo, surge obrigação. Lançamento: D – Veículos / C – Financiamentos a Pagar.'},
+{q:'Empréstimo obtido no banco, com dinheiro entrando na conta, gera:',a:0,o:['D – Banco / C – Empréstimos a Pagar','D – Empréstimos a Pagar / C – Banco','D – Despesa / C – Banco','D – Banco / C – Receita de Vendas'],e:'Entrou dinheiro no banco e a empresa assumiu uma dívida. Lançamento: D – Banco / C – Empréstimos a Pagar.'},
+{q:'Pagamento de parcela de empréstimo sem juros gera:',a:1,o:['D – Banco / C – Empréstimos a Pagar','D – Empréstimos a Pagar / C – Banco','D – Despesa de Juros / C – Banco','D – Receita / C – Banco'],e:'A dívida diminui e sai dinheiro do banco. Lançamento: D – Empréstimos a Pagar / C – Banco.'},
+{q:'Pagamento de empréstimo com juros gera:',a:3,o:['D – Banco / C – Empréstimos a Pagar','D – Despesa de Juros / C – Receita','D – Caixa / C – Juros','D – Empréstimos a Pagar e Despesa de Juros / C – Banco'],e:'Parte reduz a dívida e parte é despesa de juros. Sai dinheiro do banco. Lançamento: D – Empréstimos a Pagar; D – Despesa de Juros / C – Banco.'},
+{q:'Compra de material de escritório à vista para consumo imediato gera:',a:0,o:['D – Despesa de Material de Escritório / C – Caixa','D – Caixa / C – Despesa de Material','D – Estoques / C – Receita','D – Clientes / C – Caixa'],e:'Se o material foi consumido imediatamente, é despesa. Como foi pago, credita caixa. Lançamento: D – Despesa de Material de Escritório / C – Caixa.'},
+{q:'Compra de material de escritório para estoque, à vista, gera:',a:1,o:['D – Despesa / C – Caixa','D – Material de Escritório em Estoque / C – Caixa','D – Caixa / C – Estoque','D – Receita / C – Estoque'],e:'Se ficará guardado para uso futuro, é ativo. Como foi pago à vista, sai caixa. Lançamento: D – Material de Escritório em Estoque / C – Caixa.'},
+{q:'Reconhecimento de salário a pagar, ainda não pago, gera:',a:2,o:['D – Caixa / C – Salários a Pagar','D – Salários a Pagar / C – Caixa','D – Despesa de Salários / C – Salários a Pagar','D – Receita / C – Salários a Pagar'],e:'A despesa pertence ao período, mesmo sem pagamento. Surge obrigação. Lançamento: D – Despesa de Salários / C – Salários a Pagar.'},
+{q:'Pagamento de salários que já estavam registrados a pagar gera:',a:0,o:['D – Salários a Pagar / C – Caixa','D – Despesa de Salários / C – Caixa','D – Caixa / C – Salários a Pagar','D – Receita / C – Caixa'],e:'A despesa já foi reconhecida antes. Agora apenas paga a obrigação. Lançamento: D – Salários a Pagar / C – Caixa.'},
+{q:'Reconhecimento de receita de serviço prestado a prazo gera:',a:1,o:['D – Caixa / C – Receita de Serviços','D – Clientes / C – Receita de Serviços','D – Receita / C – Clientes','D – Fornecedores / C – Receita'],e:'Serviço foi prestado, então há receita. Como não recebeu, nasce direito contra clientes. Lançamento: D – Clientes / C – Receita de Serviços.'},
+{q:'Recebimento à vista por serviço prestado gera:',a:0,o:['D – Caixa / C – Receita de Serviços','D – Receita de Serviços / C – Caixa','D – Clientes / C – Caixa','D – Caixa / C – Fornecedores'],e:'Entrou dinheiro e houve receita de serviço. Lançamento: D – Caixa / C – Receita de Serviços.'},
+{q:'Adiantamento recebido de cliente por serviço ainda não prestado gera:',a:2,o:['D – Clientes / C – Receita','D – Receita / C – Caixa','D – Caixa / C – Adiantamento de Clientes','D – Despesa / C – Caixa'],e:'Entrou dinheiro, mas a empresa ainda deve prestar o serviço. Não é receita ainda. Lançamento: D – Caixa / C – Adiantamento de Clientes.'},
+{q:'Prestação do serviço que já havia sido recebido antecipadamente gera:',a:0,o:['D – Adiantamento de Clientes / C – Receita de Serviços','D – Caixa / C – Receita','D – Receita / C – Adiantamento de Clientes','D – Clientes / C – Caixa'],e:'Agora a obrigação com o cliente é baixada e a receita é reconhecida. Lançamento: D – Adiantamento de Clientes / C – Receita de Serviços.'},
+{q:'Pagamento antecipado de seguro para 12 meses gera:',a:1,o:['D – Despesa de Seguro / C – Caixa','D – Seguros a Apropriar / C – Caixa','D – Caixa / C – Receita','D – Fornecedores / C – Caixa'],e:'Seguro pago antecipadamente é ativo, pois será consumido no futuro. Lançamento: D – Seguros a Apropriar / C – Caixa.'},
+{q:'Apropriação mensal do seguro já pago antecipadamente gera:',a:3,o:['D – Caixa / C – Seguro','D – Seguros a Apropriar / C – Despesa','D – Receita / C – Seguros','D – Despesa de Seguro / C – Seguros a Apropriar'],e:'A cada mês, parte do seguro vira despesa. O ativo antecipado diminui. Lançamento: D – Despesa de Seguro / C – Seguros a Apropriar.'},
+{q:'Depreciação mensal de veículo gera:',a:0,o:['D – Despesa de Depreciação / C – Depreciação Acumulada','D – Veículos / C – Depreciação','D – Caixa / C – Veículos','D – Depreciação Acumulada / C – Receita'],e:'A depreciação reconhece despesa e aumenta conta retificadora do ativo. Lançamento: D – Despesa de Depreciação / C – Depreciação Acumulada.'},
+{q:'Venda de veículo à vista pelo mesmo valor contábil gera:',a:1,o:['D – Receita / C – Caixa','D – Caixa / C – Veículos','D – Veículos / C – Caixa','D – Clientes / C – Veículos'],e:'Se vendeu pelo mesmo valor contábil, não há ganho nem perda. Entra caixa e sai o veículo. Lançamento simplificado: D – Caixa / C – Veículos.'},
+{q:'Venda de veículo à vista com lucro gera:',a:2,o:['D – Veículos / C – Caixa e Receita','D – Caixa / C – Veículos apenas','D – Caixa / C – Veículos e Ganho na Venda','D – Despesa / C – Caixa'],e:'Entra caixa, baixa o veículo e reconhece ganho. Lançamento simplificado: D – Caixa / C – Veículos; C – Ganho na Venda.'},
+{q:'Venda de veículo à vista com prejuízo gera:',a:0,o:['D – Caixa e Perda na Venda / C – Veículos','D – Caixa / C – Receita apenas','D – Veículos / C – Caixa','D – Receita / C – Caixa'],e:'Entra caixa menor que o valor contábil e a diferença é perda. Lançamento: D – Caixa; D – Perda na Venda / C – Veículos.'},
+{q:'Aplicação financeira feita com dinheiro do banco gera:',a:1,o:['D – Banco / C – Aplicações Financeiras','D – Aplicações Financeiras / C – Banco','D – Receita Financeira / C – Banco','D – Despesa / C – Banco'],e:'O dinheiro sai da conta bancária e vai para aplicação financeira. Lançamento: D – Aplicações Financeiras / C – Banco.'},
+{q:'Rendimento de aplicação financeira reconhecido gera:',a:0,o:['D – Aplicações Financeiras / C – Receita Financeira','D – Receita Financeira / C – Aplicações','D – Despesa / C – Aplicações','D – Banco / C – Fornecedores'],e:'O investimento aumenta pelo rendimento e a empresa reconhece receita financeira. Lançamento: D – Aplicações Financeiras / C – Receita Financeira.'},
+{q:'Saque do banco para o caixa da empresa gera:',a:2,o:['D – Banco / C – Caixa','D – Receita / C – Banco','D – Caixa / C – Banco','D – Despesa / C – Caixa'],e:'O dinheiro saiu do banco e entrou no caixa. Lançamento: D – Caixa / C – Banco.'},
+{q:'Depósito de dinheiro do caixa no banco gera:',a:0,o:['D – Banco / C – Caixa','D – Caixa / C – Banco','D – Receita / C – Caixa','D – Despesa / C – Banco'],e:'O dinheiro saiu do caixa físico e entrou na conta bancária. Lançamento: D – Banco / C – Caixa.'},
+{q:'Pagamento de imposto devido gera:',a:1,o:['D – Caixa / C – Impostos a Pagar','D – Impostos a Pagar / C – Caixa','D – Despesa de Impostos / C – Receita','D – Receita / C – Caixa'],e:'Se o imposto já estava registrado como obrigação, agora ocorre a baixa do passivo e saída de caixa. Lançamento: D – Impostos a Pagar / C – Caixa.'},
+{q:'Reconhecimento de imposto do mês ainda não pago gera:',a:3,o:['D – Caixa / C – Impostos a Pagar','D – Impostos a Pagar / C – Caixa','D – Receita / C – Impostos','D – Despesa de Impostos / C – Impostos a Pagar'],e:'A despesa pertence ao mês, mas será paga depois. Lançamento: D – Despesa de Impostos / C – Impostos a Pagar.'},
+{q:'Compra de móveis à vista para uso administrativo gera:',a:0,o:['D – Móveis e Utensílios / C – Caixa','D – Caixa / C – Móveis e Utensílios','D – Despesa de Móveis / C – Caixa','D – Receita / C – Caixa'],e:'Móveis para uso são ativo imobilizado. Pagamento à vista reduz caixa. Lançamento: D – Móveis e Utensílios / C – Caixa.'},
+{q:'Compra de mercadorias com 50% à vista e 50% a prazo gera:',a:1,o:['D – Caixa e Fornecedores / C – Estoques','D – Estoques / C – Caixa e Fornecedores','D – Estoques / C – Receita','D – Fornecedores / C – Caixa'],e:'O estoque aumenta. Parte foi paga no caixa e parte ficou a pagar. Lançamento: D – Estoques / C – Caixa; C – Fornecedores.'},
+{q:'Pagamento de duplicata com desconto obtido gera:',a:0,o:['D – Fornecedores / C – Caixa e Receita de Descontos','D – Caixa / C – Fornecedores','D – Despesa de Descontos / C – Caixa','D – Receita / C – Fornecedores'],e:'A dívida é baixada pelo valor total. Sai menos caixa e a diferença é ganho/desconto obtido. Lançamento: D – Fornecedores / C – Caixa; C – Receita de Descontos.'},
+{q:'Recebimento de duplicata com juros cobrados do cliente gera:',a:2,o:['D – Clientes / C – Caixa e Juros','D – Caixa / C – Clientes apenas','D – Caixa / C – Clientes e Receita de Juros','D – Despesa de Juros / C – Caixa'],e:'Entra caixa maior que o valor da duplicata. Baixa clientes e reconhece receita de juros. Lançamento: D – Caixa / C – Clientes; C – Receita de Juros.'},
+{q:'Recebimento de duplicata com desconto concedido ao cliente gera:',a:1,o:['D – Caixa / C – Clientes e Receita','D – Caixa e Descontos Concedidos / C – Clientes','D – Clientes / C – Caixa','D – Receita / C – Caixa'],e:'Recebeu menos caixa e concedeu desconto, que é despesa/dedução. Lançamento: D – Caixa; D – Descontos Concedidos / C – Clientes.'},
+{q:'Compra de mercadorias para revenda com ICMS recuperável gera, de forma simplificada:',a:0,o:['D – Estoques e ICMS a Recuperar / C – Fornecedores','D – Fornecedores / C – Estoques e ICMS','D – Despesa de ICMS / C – Caixa','D – Receita / C – ICMS'],e:'Na compra a prazo, entram estoque e direito de recuperar ICMS. Surge dívida com fornecedor. Lançamento: D – Estoques; D – ICMS a Recuperar / C – Fornecedores.'},
+{q:'Venda de mercadorias com ICMS sobre vendas gera, de forma simplificada:',a:3,o:['D – Receita / C – Caixa','D – ICMS a Recolher / C – Despesa','D – Caixa / C – ICMS a Recolher apenas','D – Caixa ou Clientes / C – Receita; e D – ICMS sobre Vendas / C – ICMS a Recolher'],e:'Na venda reconhece receita e também o imposto devido. Lançamento: D – Caixa/Clientes / C – Receita; e D – ICMS sobre Vendas / C – ICMS a Recolher.'},
+{q:'Baixa do custo da mercadoria vendida gera:',a:0,o:['D – CMV / C – Estoques','D – Estoques / C – CMV','D – Receita / C – Estoques','D – Caixa / C – CMV'],e:'Quando a mercadoria é vendida, o estoque sai e vira custo. Lançamento: D – CMV / C – Estoques.'},
+{q:'Devolução de compra a prazo de mercadorias gera:',a:1,o:['D – Estoques / C – Fornecedores','D – Fornecedores / C – Estoques','D – Caixa / C – Estoques','D – Receita / C – Fornecedores'],e:'A empresa devolve mercadorias e reduz a dívida com fornecedor. Lançamento: D – Fornecedores / C – Estoques.'},
+{q:'Devolução de venda feita pelo cliente, em venda a prazo, gera:',a:2,o:['D – Clientes / C – Receita','D – Caixa / C – Clientes','D – Devoluções de Vendas / C – Clientes','D – Receita / C – Caixa'],e:'A venda é cancelada/reduzida e o direito contra cliente diminui. Lançamento: D – Devoluções de Vendas / C – Clientes.'},
+{q:'Constituição de provisão para perda provável em ação trabalhista gera:',a:0,o:['D – Despesa com Provisão / C – Provisão Trabalhista','D – Provisão / C – Caixa','D – Caixa / C – Receita','D – Clientes / C – Provisão'],e:'A perda provável é despesa e gera uma obrigação estimada. Lançamento: D – Despesa com Provisão / C – Provisão Trabalhista.'},
+{q:'Pagamento de uma provisão trabalhista já registrada gera:',a:3,o:['D – Despesa / C – Caixa','D – Caixa / C – Provisão','D – Receita / C – Caixa','D – Provisão Trabalhista / C – Caixa'],e:'A despesa já foi reconhecida quando a provisão foi constituída. Agora baixa a provisão e sai caixa. Lançamento: D – Provisão Trabalhista / C – Caixa.'},
+{q:'Reconhecimento de perda por cliente de cobrança duvidosa gera:',a:1,o:['D – Clientes / C – Perdas','D – Perdas com Clientes / C – Perdas Estimadas com Créditos','D – Caixa / C – Clientes','D – Receita / C – Clientes'],e:'Reconhece uma perda esperada e cria conta redutora de clientes. Lançamento: D – Perdas com Clientes / C – Perdas Estimadas com Créditos.'},
+{q:'Pagamento de propaganda à vista gera:',a:0,o:['D – Despesa de Propaganda / C – Caixa','D – Caixa / C – Propaganda','D – Propaganda / C – Receita','D – Fornecedores / C – Caixa'],e:'Propaganda consumida é despesa. Como foi paga, saiu caixa. Lançamento: D – Despesa de Propaganda / C – Caixa.'},
+{q:'Recebimento de aluguel do mês, em dinheiro, gera:',a:2,o:['D – Receita de Aluguel / C – Caixa','D – Clientes / C – Receita de Aluguel','D – Caixa / C – Receita de Aluguel','D – Caixa / C – Fornecedores'],e:'Entrou dinheiro e houve receita de aluguel. Lançamento: D – Caixa / C – Receita de Aluguel.'},
+{q:'Pagamento de comissão de vendas à vista gera:',a:1,o:['D – Caixa / C – Comissão','D – Despesa de Comissão / C – Caixa','D – Comissão a Pagar / C – Receita','D – Clientes / C – Caixa'],e:'Comissão é despesa. Como foi paga à vista, credita caixa. Lançamento: D – Despesa de Comissão / C – Caixa.'}
+];
+let idx=0, answers=Array(questions.length).fill(null), name='';
+function save(){localStorage.setItem('quizLancMissao1',JSON.stringify({idx,answers,name}));}
+function load(){let s=localStorage.getItem('quizLancMissao1'); if(s){try{let d=JSON.parse(s);idx=d.idx||0;answers=d.answers||answers;name=d.name||'';}catch(e){}}}
+function show(sec){['start','quiz','explanation','final'].forEach(id=>document.getElementById(id).classList.add('hidden'));document.getElementById(sec).classList.remove('hidden');document.getElementById('nav').classList.toggle('hidden',sec==='start'||sec==='final');}
+function startQuiz(){name=document.getElementById('studentName').value.trim(); if(!name){alert('Digite o nome do aluno para começar.');return;} idx=0;answers=Array(questions.length).fill(null);save(); let msg=`Professor Moreira, meu nome é ${name} e estou iniciando o Quiz de Lançamentos Contábeis – Missão 1.`; window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`,'_blank'); renderQuestion();}
+function continueQuiz(){load(); if(!name){name=document.getElementById('studentName').value.trim()||'Aluno';} renderQuestion();}
+function renderQuestion(){show('quiz');let q=questions[idx];document.getElementById('studentLine').innerText=`${name||'Aluno'}, responda:`;document.getElementById('qCounter').innerText=`Questão ${idx+1}/${questions.length}`;let c=answers.filter((x,i)=>x===questions[i].a).length;let w=answers.filter((x,i)=>x!==null&&x!==questions[i].a).length;document.getElementById('scoreMini').innerText=`✅ ${c} ❌ ${w}`;document.getElementById('bar').style.width=((idx)/questions.length*100)+'%';document.getElementById('questionText').innerText=q.q;let opt=document.getElementById('options');opt.innerHTML='';q.o.forEach((text,i)=>{let b=document.createElement('button');b.className='option';b.innerText=String.fromCharCode(65+i)+') '+text;b.onclick=()=>answer(i); if(answers[idx]!==null){b.classList.add('disabled'); if(i===q.a)b.classList.add('correct'); if(i===answers[idx]&&i!==q.a)b.classList.add('wrong');} opt.appendChild(b);});save();}
+function answer(i){answers[idx]=i;save();renderQuestion();setTimeout(()=>renderExplanation(),450);}
+function renderExplanation(){show('explanation');let q=questions[idx];let ok=answers[idx]===q.a;document.getElementById('expTitle').innerText= ok?'✅ Você acertou!':'❌ Atenção ao lançamento';document.getElementById('expBody').innerHTML=`<p><b>Gabarito:</b> ${String.fromCharCode(65+q.a)}) ${q.o[q.a]}</p><div class="explain">${q.e}</div>`;}
+function nextQuestion(){if(idx<questions.length-1){idx++;renderQuestion();}else{finish();}}
+function prevQuestion(){if(idx>0){idx--;renderQuestion();}}
+function goHome(){show('start');document.getElementById('studentName').value=name;}
+function restartQuiz(){if(confirm('Deseja reiniciar o quiz?')){idx=0;answers=Array(questions.length).fill(null);save();renderQuestion();}}
+function finish(){show('final');let c=answers.filter((x,i)=>x===questions[i].a).length;let w=answers.filter((x,i)=>x!==null&&x!==questions[i].a).length;let p=Math.round(c/questions.length*100);document.getElementById('finalTitle').innerText=`🏆 Parabéns, ${name||'Aluno'}!`;document.getElementById('percent').innerText=p+'%';document.getElementById('finalStats').innerHTML=`✅ Acertos: <b>${c}</b><br>❌ Erros: <b>${w}</b><br>🎯 Total: <b>${questions.length}</b>`;document.getElementById('bar').style.width='100%';save();}
+function sendProgress(){load();let c=answers.filter((x,i)=>x===questions[i].a).length;let w=answers.filter((x,i)=>x!==null&&x!==questions[i].a).length;let done=answers.filter(x=>x!==null).length;let msg=`Professor Moreira, sou ${name||'Aluno'} e este é meu progresso no Quiz de Lançamentos Contábeis – Missão 1.%0AQuestões respondidas: ${done}/50%0AAcertos: ${c}%0AErros: ${w}`;window.open(`https://wa.me/${phone}?text=${msg}`,'_blank');}
+function sendFinal(){let c=answers.filter((x,i)=>x===questions[i].a).length;let w=answers.filter((x,i)=>x!==null&&x!==questions[i].a).length;let p=Math.round(c/questions.length*100);let msg=`Professor Moreira, concluí o Quiz de Lançamentos Contábeis – Missão 1.%0ANome: ${name||'Aluno'}%0AAcertos: ${c}%0AErros: ${w}%0AAproveitamento: ${p}%25`;window.open(`https://wa.me/${phone}?text=${msg}`,'_blank');}
+function askNextQuiz(){let msg=`Professor Moreira, gostei desse formato. Quero outro quiz desse assunto para continuar estudando lançamentos contábeis.`;window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`,'_blank');}
+window.onload=()=>{load();document.getElementById('studentName').value=name||'';};
+</script>
+</body>
+</html>
